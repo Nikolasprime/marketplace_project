@@ -30,6 +30,9 @@
 *   **`place_order(p_user_id, p_product_id, p_quantity)`**: Атомарно оформляет заказ. Проверяет остатки на складе, создает запись в `orders` и `order_items`, списывает товар из `stock`. При нехватке товара вызывает `RAISE EXCEPTION`, что приводит к полному откату транзакции (атомарность).
 *   **`get_seller_revenue(p_seller_id, p_date_from, p_date_to)`**: Возвращает суммарную выручку конкретного продавца за указанный период времени.
 
+<img width="952" height="884" alt="image" src="https://github.com/user-attachments/assets/70b4406d-c8d0-4b5a-9f03-825b103a458b" />
+
+
 ### Триггеры
 *   **`trg_log_price_change`**: Триггер аудита. Срабатывает перед `UPDATE` таблицы `products`. Если значение `price` изменилось, записывает старую и новую цену в таблицу журнала `product_price_audit`.
 *   **`trg_refresh_product_rating`**: Триггер денормализации. Срабатывает после `INSERT`, `UPDATE` или `DELETE` в таблице `reviews`. Автоматически пересчитывает средний рейтинг товара и обновляет поле `rating` в таблице `products`.
