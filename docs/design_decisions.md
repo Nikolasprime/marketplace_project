@@ -38,4 +38,9 @@
 *   **Составной индекс** (`idx_products_category_price`): Позволяет не только быстро найти товары в категории, но и сразу получить их отсортированными по цене (избавляет планировщик от шага `Sort`).
 *   **GIN-индекс** (`idx_products_attributes_gin`): Специализированный индекс для JSONB. Эффективен для поиска по вложенным ключам и значениям.
 
+<img width="527" height="250" alt="image" src="https://github.com/user-attachments/assets/bbaccd8d-de1a-4a8b-8e6b-bf51799d69fb" />
+<img width="476" height="39" alt="image" src="https://github.com/user-attachments/assets/b12f1487-2487-4ff8-888c-7630cec8c301" />
+<img width="580" height="148" alt="image" src="https://github.com/user-attachments/assets/9272ad5d-95a2-45f1-b735-fff2c4d3c59e" />
+
+
 **Важно:** Создание индексов замедляет операции записи (`INSERT`, `UPDATE`, `DELETE`), так как СУБД приходится обновлять и сами индексы. Поэтому мы создаем индексы только под конкретные, часто используемые запросы, а не на все столбцы подряд.
